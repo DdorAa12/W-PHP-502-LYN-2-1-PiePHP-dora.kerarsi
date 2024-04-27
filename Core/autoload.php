@@ -1,20 +1,21 @@
 <?php
-spl_autoload_register(function ($className) {
-    $dirs = [
+
+spl_autoload_register(function ($class) {
+    $file = str_replace('\\', DIRECTORY_SEPARATOR, $class).'.php';
+    $directories = [
         '',
         'Core/',
         'src/',
-        'Core/Model/',
-        'Core/Controller/',
-        'Core/View/'
+        'src/Controller/',
+        'src/Model/',
+        'src/View'
     ];
-
-    foreach ($dirs as $dir) {
-        $filePath = __DIR__ . '/' . $dir . str_replace('\\', '/', $className) . '.php';
-
-        if (file_exists($filePath)) {
-            require_once $filePath;
-            return;
+    foreach ($directories as $directory){
+        $fullPath = $directory . $file;
+        if(file_exists($fullPath)){
+            require_once $fullPath;
+            break;
         }
     }
 });
+ 

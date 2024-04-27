@@ -1,11 +1,17 @@
 <?php
-include '..\Core\Controller.php';
-include '..\Model\UserModel.php';
+namespace src\Controller;
 
-Class UserController extends Controller{
-    
-    public function register($mail , $mdp){
+
+class UserController extends \Core\Controller
+{
+    public function register($mail, $mdp)
+    {
         $cmdp = crypt($mdp);
-        UserModel::insert_user($mail, $cmdp);
+        \Model\UserModel::insert_user($mail, $cmdp);
+    }
+
+    public function addAction()
+    {
+        echo 'User Controller ,methode add';
     }
 }

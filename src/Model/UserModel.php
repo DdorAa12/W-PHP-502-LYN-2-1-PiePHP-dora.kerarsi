@@ -1,4 +1,5 @@
 <?php 
+namespace Model;
 include '..\Core\Database.php';
 use Db\Query;
 class UserModel{
