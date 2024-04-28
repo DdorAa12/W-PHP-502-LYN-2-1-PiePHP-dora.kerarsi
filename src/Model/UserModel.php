@@ -1,7 +1,7 @@
 <?php 
 namespace Model;
 include '..\Core\Database.php';
-use Db\Query;
+use Core\Query;
 class UserModel{
     static function insert_user($mail, $mdp)
     {

@@ -12,6 +12,11 @@ class UserController extends \Core\Controller
 
     public function addAction()
     {
-        echo 'User Controller ,methode add';
+        // echo 'User Controller ,methode add';
+        $this->render('register');
     }
+
+    // public function indexAction(){
+    //     echo 'indexAction du UserController';
+    // }
 }

@@ -8,7 +8,7 @@ spl_autoload_register(function ($class) {
         'src/',
         'src/Controller/',
         'src/Model/',
-        'src/View'
+        'src/View/'
     ];
     foreach ($directories as $directory){
         $fullPath = $directory . $file;

@@ -30,6 +30,9 @@ class Core
         if (isset($_GET['c']) && isset($_GET['a'])) {
             $controller = ucfirst($_GET['c']) . 'Controller';
             $methode = $_GET['a'] . 'Action';
+        } elseif (isset($_POST['c']) && isset($_POST['a'])) {
+            $controller = ucfirst($_POST['c']) . 'Controller';
+            $methode = $_POST['a'] . 'Action';
         } elseif (count($params) > 2) {
             $controller = ucfirst($params[1]) . 'Controller';
             $methode = $params[2] . 'Action';
@@ -38,10 +41,14 @@ class Core
             if (isset($route['action'])) {
                 $controller = ucfirst($route['controller']) . 'Controller';
                 $methode = $route['action'] . 'Action';
-            } else {
+            }
+            //  elseif (!(isset($route['action']))) {
+            //     $controller = ucfirst($route['controller']) . 'Controller';
+            //     $methode = 'indexAction';
+            // } 
+            else {
                 echo $route;
             }
-
         }
         $controllerpath = '\\src\\Controller\\' . $controller;
         $rurl = new $controllerpath;
