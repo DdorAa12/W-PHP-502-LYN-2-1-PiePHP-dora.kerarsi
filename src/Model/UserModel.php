@@ -3,7 +3,7 @@ namespace Model;
 include '..\Core\Database.php';
 use Core\Database;
 class UserModel{
-    static function insert_user($mail, $mdp)
+    static function save($mail, $mdp)
     {
 
         $in = new Database();

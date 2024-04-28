@@ -9,7 +9,7 @@ class UserController extends \Core\Controller
     {
         $cmdp = password_hash($_POST['password'], PASSWORD_DEFAULT);
         // \Model\UserModel::insert_user($_POST['email'], $cmdp);
-        $reg = \Model\UserModel::insert_user($_POST['email'], $cmdp);
+        $reg = \Model\UserModel::save($_POST['email'], $cmdp);
         if($reg == 1){
             $this->render('login');
         }
