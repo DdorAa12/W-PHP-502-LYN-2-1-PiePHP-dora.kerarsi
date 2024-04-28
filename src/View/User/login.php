@@ -10,6 +10,7 @@
 </head>
 
 <body>
+    <h1>Connexion</h1>
     <form method="POST" action="/index.php">
         <div>
             <label for="email">Email:</label>

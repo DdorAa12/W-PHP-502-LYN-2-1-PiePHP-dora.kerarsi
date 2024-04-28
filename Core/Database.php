@@ -5,7 +5,7 @@ namespace Core;
 use PDO;
 use PDOException;
 
-class Query
+class Database
 {
     public const M = 'Pie';
     private $query;
@@ -35,3 +35,8 @@ class Query
         return ($this->db->query($this->query)->fetchALL(PDO::FETCH_ASSOC));
     }
 }
+
+// $db = new Database();
+// $db->connect();
+// $db->setQuery('select * from users');
+// print_r($db->result());

@@ -8,6 +8,7 @@
 </head>
 
 <body>
+    <h1>Inscription</h1>
     <form action="/User/register" method="post">
         <label for="email">Adresse e-mail:</label><br>
         <input type="email" id="email" name="email" required><br>

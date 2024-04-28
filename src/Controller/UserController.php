@@ -8,8 +8,14 @@ class UserController extends \Core\Controller
     public function registerAction()
     {
         $cmdp = password_hash($_POST['password'], PASSWORD_DEFAULT);
-        echo 'yes';
-        \Model\UserModel::insert_user($_POST['email'], $cmdp);
+        // \Model\UserModel::insert_user($_POST['email'], $cmdp);
+        $reg = \Model\UserModel::insert_user($_POST['email'], $cmdp);
+        if($reg == 1){
+            $this->render('login');
+        }
+        else{
+            echo 'un problème est survenue, veuillez réesseyez';
+        }
     }
 
     public function addAction()
