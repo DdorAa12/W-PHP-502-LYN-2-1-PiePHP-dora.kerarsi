@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <form action="/UserController/registerAction" method="post">
+    <form action="/User/register" method="post">
         <label for="email">Adresse e-mail:</label><br>
         <input type="email" id="email" name="email" required><br>
         <label for="password">Mot de passe:</label><br>

@@ -6,7 +6,7 @@ class UserModel{
     static function insert_user($mail, $mdp)
     {
         $in = new Query();
-        $in->setQuery("insert into user (nom, prenom, dn , ville , mail , status)
+        $in->setQuery("insert into users (email , password)
         values ('" . $mail. " ' , '" . $mdp . "')");
         $in->result();
     }

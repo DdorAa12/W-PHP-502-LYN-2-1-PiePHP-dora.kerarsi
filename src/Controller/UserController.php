@@ -4,10 +4,12 @@ namespace src\Controller;
 
 class UserController extends \Core\Controller
 {
-    public function register($mail, $mdp)
+    
+    public function registerAction()
     {
-        $cmdp = crypt($mdp);
-        \Model\UserModel::insert_user($mail, $cmdp);
+        $cmdp = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        echo 'yes';
+        \Model\UserModel::insert_user($_POST['email'], $cmdp);
     }
 
     public function addAction()
