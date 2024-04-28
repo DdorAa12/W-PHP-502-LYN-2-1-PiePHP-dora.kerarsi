@@ -27,6 +27,8 @@ class UserController extends \Core\Controller
     {
         if(\Model\UserModel::login($_POST['lemail'], $_POST['lpassword'])){
            echo  $_POST['lemail'] . ' connexion réussie';
+        }else{
+            echo "une erreur c'est produite lors de votre connexion";
         };
 
     }
