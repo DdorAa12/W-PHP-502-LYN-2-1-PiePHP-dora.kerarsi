@@ -4,16 +4,15 @@ namespace src\Controller;
 
 class UserController extends \Core\Controller
 {
-    
+
     public function registerAction()
     {
         $cmdp = password_hash($_POST['password'], PASSWORD_DEFAULT);
         // \Model\UserModel::insert_user($_POST['email'], $cmdp);
         $reg = \Model\UserModel::save($_POST['email'], $cmdp);
-        if($reg == 1){
+        if ($reg == 1) {
             $this->render('login');
-        }
-        else{
+        } else {
             echo 'un problème est survenue, veuillez réesseyez';
         }
     }
@@ -24,6 +23,13 @@ class UserController extends \Core\Controller
         $this->render('register');
     }
 
+    public function loginAction()
+    {
+        if(\Model\UserModel::login($_POST['lemail'], $_POST['lpassword'])){
+           echo  $_POST['lemail'] . ' connexion réussie';
+        };
+
+    }
     // public function indexAction(){
     //     echo 'indexAction du UserController';
     // }
